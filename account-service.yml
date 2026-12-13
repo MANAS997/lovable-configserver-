@@ -1,0 +1,34 @@
+server:
+  port: 9050
+  servlet.context-path: /account
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:9010/lovable-account-db
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+stripe:
+  api:
+    secret: sk_test_51UloqLCVhDbUrVdxKttE4JbLNnlM0HTLYUoR6cIpu0t3J4g7fvwuPsYPEaQlCQruYbLpqNcPBDdnn5ozuJmiDYyT0025ekFgvQ
+  webhook:
+    secret: whsec_c13e4c18d27ee00f97895737731dffd2f74a250134789bfbffb0f55b6ae88589
+
+---
+
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  datasource:
+    url: jdbc:postgresql://pgvector.lovable-core.svc.cluster.local:5432/account_db
+    username: account_user
+    password: ${DB_PASSWORD}
+
+
+stripe:
+  api:
+    secret: ${STRIPE_API_KEY}
+  webhook:
+    secret: ${STRIPE_WEBHOOK_SECRET}
